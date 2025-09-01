@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slides — Jogo da Memória</title>
+<style>
+:root{
+  --bg:#0b0f14;
+  --card:#121824cc;
+  --accent:#00f5ff;
+  --text:#e6eefb;
+  --muted:#9fb3c9;
+  --glow:#00f5ff;  
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Orbitron', sans-serif;
+  color:var(--text);
+  background: radial-gradient(circle at top left,#1b2a41,transparent),
+              radial-gradient(circle at bottom right,#0c3e63,transparent),
+              var(--bg);
+  display:flex; align-items:center; justify-content:center;
+  height:100vh; overflow:hidden;
+}
+
+.slide-container{ width:min(900px,95%); position:relative; }
+
+.slide{
+  background:rgba(20,20,35,.8);
+  border:1px solid #00f5ff55;
+  border-radius:24px;
+  padding:40px 28px;
+  box-shadow:0 0 20px #00f5ff55;
+  backdrop-filter:blur(8px);
+  display:none; animation:fadeIn .6s;
+  text-align:center;
+}
+.slide.active{ display:block; }
+
+.slide h1{
+  margin-bottom:20px;
+  font-size:clamp(22px,4vw,36px);
+  text-shadow:0 0 8px var(--glow),0 0 16px var(--glow);
+}
+
+.slide p{ font-size:clamp(16px,2vw,20px); color:var(--muted); margin-top:16px; }
+
+pre{
+  text-align:left;
+  background:#0d1117;
+  color:#e6eefb;
+  padding:16px;
+  border-radius:12px;
+  font-size:14px;
+  overflow-x:auto;
+  box-shadow:0 0 8px #00f5ff55 inset;
+}
+
+.nav{ display:flex; justify-content:space-between; margin-top:24px; }
+.btn{
+  cursor:pointer; border:none; border-radius:999px;
+  padding:10px 20px; background:#00f5ff33;
+  color:var(--text); font-size:14px; transition:.2s;
+}
+.btn:hover{ background:#00f5ff55; box-shadow:0 0 8px var(--glow); }
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+<div class="slide-container">
+
+  <!-- Slide de Entrada -->
+  <div class="slide active">
+    <h1>Java – JOGO DA MEMÓRIA</h1>
+    <p>Lavinia Silva Rodrigues</p>
+    <div class="nav">
+      <button class="btn" id="startBtn">Começar</button>
+    </div>
+  </div>
+
+  <!-- Slide 1: Paleta de Cores -->
+  <div class="slide">
+    <h1>Paleta de Cores</h1>
+    <pre><code>:root {
+  --bg:#0b0f14;
+  --accent:#00f5ff;
+  --text:#e6eefb;
+  --glow:#00f5ff;
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Define todas as cores do site em variáveis CSS, facilitando alterações e mantendo consistência visual.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 2: Layout Global -->
+  <div class="slide">
+    <h1>Layout Global</h1>
+    <pre><code>body {
+  font-family:'Orbitron', sans-serif;
+  background: radial-gradient(circle at top left,#1b2a41,transparent),
+              radial-gradient(circle at bottom right,#0c3e63,transparent),
+              var(--bg);
+  display:grid;
+  place-items:center;
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Centraliza o conteúdo da página, aplica gradientes de fundo e define a fonte futurista.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 3: Cards -->
+  <div class="slide">
+    <h1>Cards e Estilo</h1>
+    <pre><code>.card {
+  background:rgba(20,20,35,.8);
+  border:1px solid #00f5ff55;
+  border-radius:24px;
+  box-shadow:0 0 20px #00f5ff55;
+  backdrop-filter:blur(8px);
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Cria os cards com efeito de vidro, bordas arredondadas e sombra, dando profundidade e estilo futurista.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 4: Animação Flip -->
+  <div class="slide">
+    <h1>Animação Flip</h1>
+    <pre><code>.card-inner {
+  transform-style: preserve-3d;
+  transition: transform .6s;
+}
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Permite virar os cards em 3D, mostrando frente e verso com transição suave.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 5: Variáveis do Jogo -->
+  <div class="slide">
+    <h1>Variáveis do Jogo</h1>
+    <pre><code>const emojis = ["🍎","🍌","🍇","🍉","🍒","🍩","🍕","🍔"];
+const colors = ["#ef4444","#f59e0b","#22c55e","#3b82f6","#a855f7","#ec4899","#14b8a6","#eab308"];
+let firstCard = null, secondCard = null, lockBoard = false;
+let moves = 0, matchedPairs = 0, timeLeft = 60, timer = null, playing = false, paused = false;</code></pre>
+    <p>💡 <strong>Função:</strong> Define emojis, cores e variáveis de controle: cartas viradas, pares combinados, movimentos, tempo e estado do jogo.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 6: showToast -->
+  <div class="slide">
+    <h1>Função showToast()</h1>
+    <pre><code>function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(()=> toast.classList.remove("show"), 1200);
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Mostra mensagens temporárias na tela, como "Jogo iniciado" ou "Você venceu!".</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 7: createDeck -->
+  <div class="slide">
+    <h1>Função createDeck()</h1>
+    <pre><code>function createDeck() {
+  const pairs = emojis.map((emoji,i)=>({emoji,color:colors[i]}));
+  let deck = [...pairs,...pairs].sort(()=>Math.random()-0.5);
+  gameContainer.innerHTML="";
+  matchedPairs=0; moves=0; movesEl.textContent="0";
+  deck.forEach(item=>{
+    const card = document.createElement("div");
+    card.className="card";
+    card.innerHTML=\`
+      <div class="card-inner">
+        <div class="face card-front" style="background:\${item.color}">\${item.emoji}</div>
+        <div class="face card-back">❓</div>
+      </div>\`;
+    card.dataset.emoji=item.emoji;
+    card.dataset.color=item.color;
+    card.addEventListener("click",onFlip);
+    gameContainer.appendChild(card);
+  });
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Cria todas as cartas, duplica pares, embaralha e adiciona ao container. Reinicia contadores.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 8: onFlip -->
+  <div class="slide">
+    <h1>Função onFlip()</h1>
+    <pre><code>function onFlip(e){
+  if(!playing||paused) return;
+  const card = e.currentTarget;
+  if(lockBoard||card===firstCard||card.classList.contains("matched")) return;
+  card.classList.add("flipped");
+  if(!firstCard){ firstCard=card; return; }
+  secondCard=card;
+  checkMatch();
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Gerencia o clique nas cartas, evita cliques inválidos e identifica as duas cartas a comparar.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 9: checkMatch -->
+  <div class="slide">
+    <h1>Função checkMatch()</h1>
+    <pre><code>function checkMatch(){
+  const isMatch = firstCard.dataset.emoji===secondCard.dataset.emoji &&
+                  firstCard.dataset.color===secondCard.dataset.color;
+  moves++;
+  movesEl.textContent=moves;
+
+  if(isMatch){
+    firstCard.classList.add("matched");
+    secondCard.classList.add("matched");
+    firstCard.removeEventListener("click",onFlip);
+    secondCard.removeEventListener("click",onFlip);
+    matchedPairs++;
+    resetTurn();
+    if(matchedPairs===emojis.length) endGame(true);
+  } else {
+    lockBoard=true;
+    setTimeout(()=>{
+      firstCard.classList.remove("flipped");
+      secondCard.classList.remove("flipped");
+      resetTurn();
+    },800);
+  }
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Compara as cartas viradas. Se combinarem, marca como acertadas; senão, vira de volta após pequeno atraso.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 10: resetTurn -->
+  <div class="slide">
+    <h1>Função resetTurn()</h1>
+    <pre><code>function resetTurn(){
+  [firstCard, secondCard, lockBoard] = [null, null, false];
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Reseta as variáveis de controle do turno, permitindo novos cliques.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 11: Timer -->
+  <div class="slide">
+    <h1>Função tick()</h1>
+    <pre><code>function tick(){
+  if(paused) return;
+  timeLeft--;
+  timerEl.textContent=timeLeft+"s";
+  if(timeLeft<=0) endGame(false);
+}</code></pre>
+    <p>💡 <strong>Função:</strong> Atualiza o tempo restante a cada segundo. Se acabar, termina o jogo.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- Slide 12: Controle do jogo -->
+  <div class="slide">
+    <h1>Funções startGame / pauseGame / restartGame</h1>
+    <pre><code>function startGame(){ ... }  // inicia o jogo
+function pauseGame(){ ... }  // pausa ou retoma
+function restartGame(){ ... }  // reinicia o jogo</code></pre>
+    <p>💡 <strong>Função:</strong> Controlam o estado do jogo: iniciar, pausar, retomar e reiniciar. Atualizam botões e mensagens de toast.</p>
+    <div class="nav">
+      <button class="btn prev">Anterior</button>
+      <button class="btn" disabled>Fim</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function showSlide(i){
+  slides[current].classList.remove("active");
+  current = i;
+  slides[current].classList.add("active");
+}
+
+document.querySelectorAll(".next").forEach(btn=>{
+  btn.addEventListener("click", ()=>{ if(current<slides.length-1) showSlide(current+1); });
+});
+document.querySelectorAll(".prev").forEach(btn=>{
+  btn.addEventListener("click", ()=>{ if(current>0) showSlide(current-1); });
+});
+
+document.getElementById("startBtn").addEventListener("click", ()=>{ showSlide(1); });
+</script>
+</body>
+</html>
